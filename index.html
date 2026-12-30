@@ -1,1 +1,184 @@
-<!doctype html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#25634b"><title>Mandantenzeit 4.0</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"></head><body><main class="wrap"><header><div><small>ZEITERFASSUNG · VERSION 4.0</small><h1>Mandantenzeit<span>.</span></h1><p>Zeiten pro Mandant erfassen und auswerten.</p></div><nav><button type="button" id="tabTimers">Zeiterfassung</button><button type="button" id="tabReports">Auswertung & Export</button></nav></header><div id="notice" role="status" aria-live="polite"></div><section id="timers"><div class="card"><div class="heading"><div><small>ZEITERFASSUNG</small><h2>Deine Mandanten</h2><p>Jede Zeile hat ihren eigenen Timer. Ein Wechsel speichert die vorherige Zeit.</p></div><div class="total"><small>Gesamt · letzte 365 Tage</small><strong id="grandTotal">00:00:00</strong></div></div><div class="scroll"><table><thead><tr><th>Mandant</th><th>Zeit</th><th>Timer</th><th>Reset</th><th>Löschen</th></tr></thead><tbody id="clientRows"></tbody></table></div></div><div class="card narrow"><h2>Mandant hinzufügen</h2><form id="addForm"><label for="newClient">Name des Mandanten</label><input id="newClient" maxlength="100" required placeholder="z. B. Muster AG"><button>Mandant hinzufügen</button></form></div></section><section id="reports" hidden><div class="card"><h2>Auswertung</h2><p>Filtere nach Mandant, Zeitraum und Gruppierung.</p><form id="reportForm" class="filters"><label>Gruppieren nach<select id="group"><option value="client">Mandant</option><option value="day">Tag</option><option value="month">Monat</option><option value="client_day">Mandant + Tag</option><option value="client_month">Mandant + Monat</option></select></label><label>Mandant<select id="clientFilter"><option value="">Alle Mandanten</option></select></label><label>Von<input id="from" type="date" required></label><label>Bis<input id="to" type="date" required></label><button>Auswertung anzeigen</button></form></div><div class="card"><div class="heading"><h2>Ergebnis</h2><div class="total"><small>Gesamt</small><strong id="reportTotal">00:00:00</strong></div></div><div class="buttons"><button id="csv" type="button">CSV herunterladen</button><button id="xml" type="button">XML herunterladen</button></div><div class="scroll"><table><thead><tr><th>Mandant / Zeitraum</th><th>Weitere Gruppierung</th><th>Dauer</th><th>Stunden</th></tr></thead><tbody id="reportRows"></tbody></table></div></div></section><footer>Mandantenzeit 4.0 · Daten lokal in diesem Browser · Schweizer Kalendertage · 365 Tage</footer></main><script src="app.js" defer></script></body></html>
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>Mandantenzeit 4.0</title>
+    <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="site-header">
+        <div class="brand">
+          <div class="eyebrow">ZEITERFASSUNG · VERSION 4.0</div>
+          <a class="brand-name" href="#zeiterfassung">Mandantenzeit<span>.</span></a>
+          <p>Arbeitszeit einfach erfassen und auswerten.</p>
+        </div>
+        <nav class="nav" aria-label="Hauptnavigation">
+          <a href="#zeiterfassung" id="tabTimers" >Zeiterfassung</a>
+          <a href="#auswertung" id="tabReports" >Auswertung &amp; Export</a>
+        </nav>
+      </header>
+
+      <div id="notice" class="alert" role="status" aria-live="polite" hidden></div>
+
+      <div id="timers">
+<section class="card">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">ZEITERFASSUNG</p>
+      <h1>Deine Mandanten</h1>
+      <p class="section-description">Starte einen Timer direkt in der passenden Zeile. Beim Wechsel wird der vorherige Timer gespeichert.</p>
+    </div>
+    <div class="total-chip">
+      <span>Gesamt · letzte 365 Tage</span>
+      <strong id="grandTotal">00:00:00</strong>
+    </div>
+  </div>
+
+  <div class="tablewrap">
+    <table class="client-table">
+      <thead>
+        <tr>
+          <th scope="col">Mandant</th>
+          <th scope="col">Erfasste Zeit</th>
+          <th scope="col">Timer</th>
+          <th scope="col">Zurücksetzen</th>
+          <th scope="col">Entfernen</th>
+        </tr>
+      </thead>
+      <tbody id="clientRows"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="dashboard-grid" aria-label="Weitere Aktionen">
+  <article class="card">
+    <p class="eyebrow">NEU</p>
+    <h2>Mandant hinzufügen</h2>
+    <p class="section-description">Lege eine eigene Zeile für einen Mandanten an.</p>
+    <form id="addForm">
+      <label for="newClient">Name des Mandanten</label>
+      <input id="newClient" name="name" maxlength="100" placeholder="z. B. Muster GmbH" autocomplete="organization" required>
+      <button class="button full" type="submit">Mandant hinzufügen</button>
+    </form>
+  </article>
+
+  <article class="card">
+    <p class="eyebrow">ÜBERSICHT</p>
+    <h2>Zeiten per E-Mail</h2>
+    <p class="section-description">Sende die kumulierten Zeiten der letzten 365 Tage.</p>
+    <form id="emailForm">
+      <label for="recipient">E-Mail-Adresse</label>
+      <input id="recipient" type="email" name="recipient" placeholder="name@beispiel.ch" autocomplete="email" required>
+      <button class="button secondary full" type="submit">Übersicht senden</button>
+    </form>
+    <p class="hint">E-Mail-Übersicht öffnet das E-Mail-Programm (kein automatischer SMTP-Versand).</p>
+  </article>
+</section>
+
+<section class="card">
+  <div class="section-heading compact">
+    <div>
+      <p class="eyebrow">VERLAUF</p>
+      <h2>Letzte Einträge</h2>
+    </div>
+    <span class="hint">Zeiten in UTC</span>
+  </div>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Mandant</th>
+          <th scope="col">Beginn</th>
+          <th scope="col" class="numeric">Dauer</th>
+        </tr>
+      </thead>
+      <tbody id="recentRows"></tbody>
+    </table>
+  </div>
+</section>
+</div>
+<div id="reports" hidden>
+<section class="card">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">AUSWERTUNG</p>
+      <h1>Zeiten im Überblick</h1>
+      <p class="section-description">Wähle Mandant, Zeitraum und Gruppierung für deinen Bericht.</p>
+    </div>
+  </div>
+  <form id="reportForm">
+    <div class="filter">
+      <div>
+        <label for="gruppe">Gruppieren nach</label>
+        <select id="gruppe" id="group" name="gruppe">
+          <option value="client">Mandant</option><option value="day">Tag</option><option value="month">Monat</option><option value="client_day">Mandant + Tag</option><option value="client_month">Mandant + Monat</option>
+        </select>
+      </div>
+      <div>
+        <label for="mandant">Mandant</label>
+        <select id="mandant" id="clientFilter" name="mandant">
+          <option value="">Alle Mandanten</option>
+          
+        </select>
+      </div>
+      <div>
+        <label for="von">Von</label>
+        <input type="date" id="from" name="von" value="" required>
+      </div>
+      <div>
+        <label for="bis">Bis</label>
+        <input type="date" id="to" name="bis" value="" required>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="button" type="submit">Auswertung anzeigen</button>
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">ERGEBNIS</p>
+      <h2>Erfasste Zeit</h2>
+      <p class="section-description"><span id="groupCount">0</span> Gruppen · <span id="rangeLabel"></span></p>
+    </div>
+    <div class="total-chip">
+      <span>Gesamt</span>
+      <strong id="reportTotal">00:00:00</strong>
+    </div>
+  </div>
+
+  <div class="actions export-actions">
+    <a class="button subtle" href="#" id="csv" role="button">CSV herunterladen</a>
+    <a class="button subtle" href="#" id="xml" role="button">XML herunterladen</a>
+  </div>
+
+  <div class="tablewrap">
+    <table class="report-table">
+      <thead>
+        <tr>
+          <th scope="col">Mandant / Zeitraum</th>
+          <th scope="col">Weitere Gruppierung</th>
+          <th scope="col">Anteil</th>
+          <th scope="col" class="numeric">Zeit</th>
+          <th scope="col" class="numeric">Stunden</th>
+        </tr>
+      </thead>
+      <tbody id="reportRows"></tbody>
+    </table>
+  </div>
+  <p class="hint report-note">Auswertungen verwenden Schweizer Kalendertage (Europe/Zurich). Laufende Timer werden bis jetzt berücksichtigt. Die Exporte sind allgemeine CSV- und XML-Dateien.</p>
+</section>
+</div>
+
+      <footer>
+        <span>Mandantenzeit 4.0</span>
+        <span>Schweizer Zeitzone · Aufbewahrung 365 Tage</span>
+      </footer>
+    </main>
+  <script src="app.js" defer></script></body>
+</html>
