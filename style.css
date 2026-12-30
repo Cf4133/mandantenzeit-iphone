@@ -573,26 +573,48 @@ footer {
   }
 }
 
-/* Mobile Mandantenkarten: jede Zeile und alle drei Aktionen ohne horizontales Scrollen. */
+/* Mandantenzeit 4.0 – reine Design-Erweiterung, keine Funktionsänderung */
+:root { --shadow: 0 16px 44px rgb(26 66 44 / 7%); }
+body { background: radial-gradient(ellipse at 12% 0%, #dcece2 0, transparent 34rem), #f6f8f6; }
+.site-header { padding-top: 6px; }
+.brand-name { font-weight: 800; letter-spacing: -.055em; }
+.nav { box-shadow: 0 3px 12px rgb(25 60 43 / 5%); }
+.nav a { min-height: 42px; display: inline-flex; align-items: center; justify-content: center; }
+.card { border-radius: 20px; box-shadow: var(--shadow); }
+.client-table tbody tr { transition: background-color .15s ease; }
+.client-table .duration { font-weight: 800; color: var(--green-dark); font-size: 15px; }
+.button { min-height: 44px; border-radius: 11px; font-weight: 750; }
+.button.action-button { min-height: 42px; }
+.total-chip { border-radius: 14px; }
+input,select { min-height: 46px; }
 @media (max-width: 760px) {
-  .client-table {min-width:0;width:100%;display:block}
-  .client-table thead {display:none}
-  .client-table tbody {display:grid;gap:12px;padding:10px}
-  .client-table tbody tr {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;align-items:center;padding:14px 12px;border:1px solid var(--line);border-radius:13px;background:#fff;min-width:0}
-  .client-table tbody td {display:block;min-width:0!important;padding:0;border:0;background:transparent!important}
-  .client-table tbody td:nth-child(1) {grid-column:1/5;overflow-wrap:anywhere}
-  .client-table tbody td:nth-child(2) {grid-column:5/7;text-align:right;font-size:15px;white-space:nowrap}
-  .client-table tbody td:nth-child(3),
-  .client-table tbody td:nth-child(4),
-  .client-table tbody td:nth-child(5) {grid-column:span 2}
-  .client-table tbody td:nth-child(n+3) .button {width:100%;min-height:44px;padding:9px 4px;font-size:12px;white-space:normal}
-  .client-table .client-name {font-size:15px;margin-right:3px}
-  .client-table .pill {margin-top:4px}
-  .client-table .empty-state {grid-column:1/-1}
-  .tablewrap:has(.client-table) {overflow-x:visible}
+ .wrap { padding: 18px 12px 20px; }
+ .site-header { gap: 16px; }
+ .nav { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+ .nav a { padding: 10px 5px; font-size: 12px; }
+ .card { padding: 18px; border-radius: 18px; }
+ .section-heading { gap: 12px; }
+ .section-heading h1 { font-size: 25px; }
+ .total-chip { width: 100%; }
+ .tablewrap:has(.client-table) { overflow: visible; border: 0; }
+ .client-table { display: block; min-width: 0; width: 100%; }
+ .client-table thead { display: none; }
+ .client-table tbody { display: grid; gap: 12px; }
+ .client-table tbody tr { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); align-items: center; gap: 10px; padding: 15px 13px; border: 1px solid #dfe9e1; border-radius: 15px; background: #fff; box-shadow: 0 6px 20px rgb(26 66 44 / 5%); }
+ .client-table tbody td { display: block; padding: 0; border: 0; min-width: 0; background: transparent!important; }
+ .client-table tbody td:first-child { grid-column: 1 / 5; min-width: 0; overflow-wrap: anywhere; }
+ .client-table tbody td:nth-child(2) { grid-column: 5 / 7; text-align: right; font-size: 16px; }
+ .client-table tbody td:nth-child(3), .client-table tbody td:nth-child(4), .client-table tbody td:nth-child(5) { grid-column: span 2; }
+ .client-table tbody td:nth-child(n+3) .button { width: 100%; min-height: 46px; padding: 10px 4px; font-size: 12px; white-space: normal; }
+ .client-table .client-name { font-size: 15px; font-weight: 750; }
+ .client-table .pill { margin-top: 5px; }
+ .client-table .empty-state { grid-column: 1/-1; }
+ .dashboard-grid { grid-template-columns: 1fr; }
+ .filter { grid-template-columns: 1fr 1fr; }
 }
-@media (max-width: 380px) {
-  .client-table tbody {padding:7px;gap:8px}
-  .client-table tbody tr {padding:11px 8px;gap:6px}
-  .client-table tbody td:nth-child(n+3) .button {font-size:11px;padding:9px 2px}
+@media (max-width: 390px) {
+ .client-table tbody tr { gap: 7px; padding: 12px 9px; }
+ .client-table tbody td:nth-child(n+3) .button { font-size: 11px; padding: 9px 2px; }
+ .client-table tbody td:nth-child(2) { font-size: 14px; }
+ .filter { grid-template-columns: 1fr; }
 }
