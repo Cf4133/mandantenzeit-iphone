@@ -1,0 +1,24 @@
+{
+  "tool": "artifact-validator",
+  "schemaVersion": "2.0",
+  "validatorVersion": "3.3.0",
+  "result": "valid",
+  "exitCode": 0,
+  "input": {
+    "path": "/mnt/data/pwa_build/test_export.xlsx",
+    "sha256": "43b5388750dd3f979bd1cadda40123dcd9437f04bbcb618443d74ae8d24e54d0",
+    "sizeBytes": 2911,
+    "kind": "xlsx"
+  },
+  "output": null,
+  "backup": null,
+  "repair": null,
+  "packageError": null,
+  "summary": {
+    "errorCount": 0,
+    "warningCount": 0,
+    "repairableCount": 0,
+    "issueCount": 0
+  },
+  "issues": []
+}
